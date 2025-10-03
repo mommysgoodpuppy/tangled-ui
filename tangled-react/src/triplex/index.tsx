@@ -316,7 +316,70 @@ export function ProfileCardPreview() {
 export function ProfileOverview() {
   return (
     <Frame variant="fluid">
+      <ProfileLayoutComponent
+        tabs={profileTabs}
+        activeTab="overview"
+        showSidebarOnMobile
+        sidebar={
+          <>
+            <ProfileCardComponent
+              displayName="@tangled.org"
+              handle="tangled.org"
+              avatarUrl="https://avatar.tangled.sh/u/example"
+              rssUrl="/tangled.org/feed.atom"
+              description="Building a federated, fully open platform for social coding."
+              location="Helsinki, Finland"
+              blueskyUrl="https://bsky.app/profile/tangled.org"
+              links={sampleProfileLinks}
+              stats={sampleProfileStats}
+              followerCount="12.4k"
+              followingCount="256"
+              isFollowing
+            />
+            <PunchcardComponent totalCommits={1842} punches={samplePunches} />
+          </>
+        }
+      >
+        <div className="md:col-span-4 order-2 md:order-2">
+          <div className="grid grid-cols-1 gap-4">
+            <p className="text-sm font-bold px-2 pb-2 dark:text-white">
+              PINNED REPOS
+            </p>
+            {samplePinnedRepos.map((repo) => (
+              <RepoCardComponent key={repo.name} {...repo} />
+            ))}
+          </div>
+        </div>
 
+        <div className="md:col-span-4 order-3 md:order-3">
+          <p className="text-sm font-bold px-2 pb-2 dark:text-white">ACTIVITY</p>
+          <div className="flex flex-col gap-4">
+            {sampleActivity.map((month) => (
+              <div
+                key={month.title}
+                className="border border-gray-200 dark:border-gray-700 rounded-sm py-4 px-6"
+              >
+                <p className="text-sm font-mono mb-2 text-gray-500 dark:text-gray-400">
+                  {month.title}
+                </p>
+                <div className="flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  {month.entries.map((entry, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <IconComponent name={entry.icon} className="w-4 h-4" />
+                      <span>{entry.label}</span>
+                      {entry.meta && (
+                        <span className="text-gray-500 dark:text-gray-400">
+                          {entry.meta}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </ProfileLayoutComponent>
     </Frame>
   );
 }
