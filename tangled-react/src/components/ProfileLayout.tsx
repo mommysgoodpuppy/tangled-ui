@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
 
+import { LargeCard } from "./LargeCard";
 import { ProfileTabs, type ProfileTabItem } from "./ProfileTabs";
 
 export interface ProfileLayoutProps {
@@ -32,7 +33,7 @@ export function ProfileLayout({
     <div className={clsx("flex w-full flex-col gap-0", className)}>
       <ProfileTabs tabs={tabs} activeTab={activeTab} />
 
-      <section className="bg-white dark:bg-gray-800 px-2 py-6 md:p-6 rounded w-full dark:text-white drop-shadow-sm">
+      <LargeCard>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-11">
           <div className={sidebarClasses}>
             <div className="flex flex-col gap-4">{sidebar}</div>
@@ -40,7 +41,7 @@ export function ProfileLayout({
 
           {children}
         </div>
-      </section>
+      </LargeCard>
     </div>
   );
 }

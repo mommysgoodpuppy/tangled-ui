@@ -45,8 +45,8 @@ export function ProfileTabs({ tabs, activeTab, className }: ProfileTabsProps) {
                   "relative mr-1 min-w-[80px] rounded-t px-4 py-1 text-center text-sm",
                   "whitespace-nowrap text-black transition-colors dark:text-white",
                   isActive
-                    ? "-mb-px border border-gray-200 border-b-white bg-white dark:border-gray-700 dark:border-b-gray-800 dark:bg-gray-800"
-                    : "border border-transparent group-hover:bg-gray-100/25 group-hover:dark:bg-gray-700/25",
+                    ? "-mb-px bg-white dark:bg-gray-800"
+                    : "group-hover:bg-gray-100/25 group-hover:dark:bg-gray-700/25",
                 )}
               >
                 <span className="flex items-center justify-center gap-2">

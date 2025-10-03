@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import type { ReactNode } from "react";
 
 // Triplex renders components in isolation, so pull in the precompiled CSS bundle.
@@ -9,6 +10,7 @@ import { AppShell as AppShellComponent } from "../components/AppShell";
 import { BrandMark as BrandMarkComponent } from "../components/BrandMark";
 import { Button as ButtonComponent } from "../components/Button";
 import { FollowButton as FollowButtonComponent } from "../components/FollowButton";
+import { GoodFirstIssuesCallout as GoodFirstIssuesCalloutComponent } from "../components/GoodFirstIssuesCallout";
 import { Footer as FooterComponent } from "../components/Footer";
 import { Icon as IconComponent, type IconName } from "../components/Icon";
 import { NotificationBell as NotificationBellComponent } from "../components/NotificationBell";
@@ -18,6 +20,7 @@ import {
 } from "../components/NotificationItem";
 import { Pagination as PaginationComponent } from "../components/Pagination";
 import { RepoCard as RepoCardComponent } from "../components/RepoCard";
+import { RepoReadmeCard as RepoReadmeCardComponent } from "../components/RepoReadmeCard";
 import { Topbar as TopbarComponent } from "../components/Topbar";
 import { ProfileCard as ProfileCardComponent } from "../components/ProfileCard";
 import { Punchcard as PunchcardComponent } from "../components/Punchcard";
@@ -133,10 +136,34 @@ const sampleActivity = [
   },
 ];
 
+const sampleReadme = `
+<h1>tangled.org/core</h1>
+<blockquote>
+  Core services for the Tangled platform.
+</blockquote>
+<h2>getting started</h2>
+<pre><code>pnpm install
+pnpm dev
+</code></pre>
+<h2>features</h2>
+<ul>
+  <li>federation-ready api layer</li>
+  <li>realtime notifications</li>
+  <li>shared ui primitives</li>
+</ul>
+`;
+
+const sampleGfiLabelTokens = ["good-first-issue", "tangled", "community"];
+
+// Flip to `true` to preview Triplex examples with the dark theme applied.
+const PREVIEW_FORCE_DARK_MODE = true;
+
 type FrameVariant = "square" | "fluid";
 
-const frameBackdropClasses =
-  "flex min-h-screen w-full items-center justify-center bg-slate-100 p-6 dark:bg-gray-900";
+const frameBackdropBaseClasses =
+  "flex min-h-screen w-full items-center justify-center p-6 transition-colors";
+const frameBackdropLightClasses = "bg-slate-100 dark:bg-gray-900";
+const frameBackdropDarkClasses = "bg-gray-900";
 const frameSquareClasses =
   "flex aspect-square w-[50vmin] min-w-[280px] max-w-[720px] flex-col items-center justify-center rounded-2xl p-6";
 const frameFluidClasses = "mx-auto w-full max-w-[1100px] rounded-2xl p-8";
@@ -153,8 +180,18 @@ function Frame({
       ? "flex h-full w-full items-center justify-center overflow-auto"
       : "w-full overflow-auto";
 
+  const backdropThemeClasses = PREVIEW_FORCE_DARK_MODE
+    ? frameBackdropDarkClasses
+    : frameBackdropLightClasses;
+
   return (
-    <div className={frameBackdropClasses}>
+    <div
+      className={clsx(
+        frameBackdropBaseClasses,
+        backdropThemeClasses,
+        PREVIEW_FORCE_DARK_MODE && "dark",
+      )}
+    >
       <div className={wrapperClass}>
         <div className={contentClass}>{children}</div>
       </div>
@@ -269,6 +306,17 @@ export function RepoCard() {
           stats={{ language: "Go", stars: 128, openIssues: 4, openPulls: 1 }}
         />
       </div>
+    </Frame>
+  );
+}
+
+export function RepoReadme() {
+  return (
+    <Frame variant="fluid">
+      <RepoReadmeCardComponent
+        readmeFileName="README.md"
+        content={sampleReadme}
+      />
     </Frame>
   );
 }
@@ -393,33 +441,44 @@ export function Footer() {
 
 export function AppShell() {
   return (
-    <AppShellComponent
-      topbar={
-        <TopbarComponent
-          loggedInUser={sampleUser}
-          notificationCount={sampleNotifications.filter((n) => !n.read).length}
-        />
-      }
-      footer={<FooterComponent />}
-      afterContent={<NotificationListComponent items={sampleNotifications} />}
-    >
-      <div className="flex flex-col gap-4">
-        <header className="px-6 py-4">
-          <div className="flex items-center justify-between">
-            <p className="text-xl font-bold dark:text-white">Overview</p>
-            <ButtonComponent variant="create" as="a" href="#new">
-              new
-            </ButtonComponent>
-          </div>
-        </header>
-        <RepoCardComponent
-          owner="tangled.org"
-          name="core"
-          href="#repo/core"
-          description="Source of truth for the Tangled core services."
-          stats={{ language: "Go", languageColor: "#00ADD8", stars: 420, openIssues: 12, openPulls: 3 }}
-        />
-      </div>
-    </AppShellComponent>
+    <Frame variant="fluid">
+      <AppShellComponent
+        topbar={
+          <TopbarComponent
+            loggedInUser={sampleUser}
+            notificationCount={sampleNotifications.filter((n) => !n.read).length}
+          />
+        }
+        footer={<FooterComponent />}
+        afterContent={<NotificationListComponent items={sampleNotifications} />}
+      >
+        <div className="flex flex-col gap-4">
+          <GoodFirstIssuesCalloutComponent
+            href="#good-first-issues"
+            month="Oct 2025"
+            headline="Make your first open source contribution this October."
+            description="good-first-issue helps new contributors find approachable ways to get started."
+            ctaLabel="Browse issues"
+            labelTokens={sampleGfiLabelTokens}
+            className="px-6"
+          />
+          <header className="px-6 py-4">
+            <div className="flex items-center justify-between">
+              <p className="text-xl font-bold dark:text-white">Overview</p>
+              <ButtonComponent variant="create" as="a" href="#new">
+                new
+              </ButtonComponent>
+            </div>
+          </header>
+          <RepoCardComponent
+            owner="tangled.org"
+            name="core"
+            href="#repo/core"
+            description="Source of truth for the Tangled core services."
+            stats={{ language: "Go", languageColor: "#00ADD8", stars: 420, openIssues: 12, openPulls: 3 }}
+          />
+        </div>
+      </AppShellComponent>
+    </Frame>
   );
 }
