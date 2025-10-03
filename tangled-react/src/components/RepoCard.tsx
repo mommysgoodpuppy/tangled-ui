@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
+import { Card } from "./Card";
 import { Icon } from "./Icon";
 
 export interface RepoStats {
@@ -34,7 +35,7 @@ export function RepoCard({
   const fullName = owner ? `${owner}/${name}` : name;
 
   return (
-    <div className={clsx("py-4 px-6 gap-1 flex flex-col drop-shadow-sm rounded bg-white dark:bg-gray-800 min-h-32", className)}>
+    <Card className={clsx("flex min-h-32 flex-col gap-2", className)}>
       <div className="font-medium dark:text-white flex items-center justify-between gap-4">
         <div className="flex items-center min-w-0 flex-1 mr-2 gap-1.5">
           <Icon name={isFork ? "git-fork" : "book-marked"} className="w-4 h-4 shrink-0" />
@@ -54,7 +55,7 @@ export function RepoCard({
       )}
 
       {stats && <RepoStatsRow stats={stats} />}
-    </div>
+    </Card>
   );
 }
 

@@ -10,11 +10,6 @@ export interface ProfileCardLink {
   icon?: IconName;
 }
 
-export interface ProfileCardStat {
-  label: string;
-  value: string | number;
-}
-
 export interface ProfileCardProps {
   displayName: string;
   handle: string;
@@ -24,7 +19,6 @@ export interface ProfileCardProps {
   location?: string;
   blueskyUrl?: string;
   links?: ProfileCardLink[];
-  stats?: ProfileCardStat[];
   followerCount: string | number;
   followingCount: string | number;
   isSelf?: boolean;
@@ -44,7 +38,6 @@ export function ProfileCard({
   location,
   blueskyUrl,
   links = [],
-  stats = [],
   followerCount,
   followingCount,
   isSelf = false,
@@ -74,11 +67,11 @@ export function ProfileCard({
   return (
     <div className={clsx("grid grid-cols-3 md:grid-cols-1 gap-1 items-center", className)}>
       <div className="col-span-1 flex justify-center items-center">
-        <div className="w-3/4 aspect-square relative">
+        <div className="w-3/4 aspect-square relative rounded-full bg-slate-200 dark:bg-gray-700">
           <img
             src={avatarUrl}
             alt=""
-            className="absolute inset-0 h-full w-full rounded-full object-cover p-2"
+            className="absolute inset-0 h-full w-full rounded-full bg-slate-200 dark:bg-gray-700 object-cover p-2"
           />
         </div>
       </div>
@@ -135,21 +128,6 @@ export function ProfileCard({
                 <a href={link.href}>{link.label ?? link.href}</a>
               </div>
             ))}
-
-            {stats.length > 0 && (
-              <div className="flex items-center justify-evenly gap-2 py-2">
-                {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col items-center gap-1">
-                    <span className="text-xl font-bold text-gray-900 dark:text-white">
-                      {stat.value}
-                    </span>
-                    <span className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      {stat.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           {!isSelf ? (

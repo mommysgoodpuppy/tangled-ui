@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 // Run `npm run build:css` beforehand to ensure `dist/tangled.css` exists.
 import "../../dist/tangled.css";
 
+import { ActivityCard as ActivityCardComponent } from "../components/ActivityCard";
 import { AppShell as AppShellComponent } from "../components/AppShell";
 import { BrandMark as BrandMarkComponent } from "../components/BrandMark";
 import { Button as ButtonComponent } from "../components/Button";
@@ -70,12 +71,6 @@ const samplePunches = Array.from({ length: 28 }, (_, index) => ({
   count: Math.max(0, Math.round(Math.sin(index / 3) * 6 + 6)),
 })).reverse();
 
-const sampleProfileStats = [
-  { label: "repos", value: 24 },
-  { label: "issues", value: 58 },
-  { label: "pulls", value: 17 },
-];
-
 const sampleProfileLinks = [
   { href: "https://tangled.org", label: "tangled.org" },
   { href: "https://github.com/tangled", label: "github.com/tangled" },
@@ -141,11 +136,10 @@ const sampleActivity = [
 type FrameVariant = "square" | "fluid";
 
 const frameBackdropClasses =
-  "flex min-h-screen w-full items-center justify-center bg-slate-100 dark:bg-gray-900 p-6";
+  "flex min-h-screen w-full items-center justify-center bg-slate-100 p-6 dark:bg-gray-900";
 const frameSquareClasses =
-  "flex aspect-square w-[50vmin] min-w-[280px] max-w-[720px] flex-col items-center justify-center rounded-2xl bg-white/80 p-6 shadow-xl ring-1 ring-black/5 backdrop-blur-sm dark:bg-gray-900/70 dark:ring-white/10";
-const frameFluidClasses =
-  "flex w-[min(90vw,1100px)] flex-col gap-6 rounded-2xl bg-white/80 p-8 shadow-xl ring-1 ring-black/5 backdrop-blur-sm dark:bg-gray-900/70 dark:ring-white/10";
+  "flex aspect-square w-[50vmin] min-w-[280px] max-w-[720px] flex-col items-center justify-center rounded-2xl p-6";
+const frameFluidClasses = "mx-auto w-full max-w-[1100px] rounded-2xl p-8";
 function Frame({
   children,
   variant = "square",
@@ -157,7 +151,7 @@ function Frame({
   const contentClass =
     variant === "square"
       ? "flex h-full w-full items-center justify-center overflow-auto"
-      : "flex h-full w-full justify-start overflow-auto";
+      : "w-full overflow-auto";
 
   return (
     <div className={frameBackdropClasses}>
@@ -303,7 +297,6 @@ export function ProfileCardPreview() {
           location="Helsinki, Finland"
           blueskyUrl="https://bsky.app/profile/tangled.org"
           links={sampleProfileLinks}
-          stats={sampleProfileStats}
           followerCount="12.4k"
           followingCount="256"
           isFollowing
@@ -331,7 +324,6 @@ export function ProfileOverview() {
               location="Helsinki, Finland"
               blueskyUrl="https://bsky.app/profile/tangled.org"
               links={sampleProfileLinks}
-              stats={sampleProfileStats}
               followerCount="12.4k"
               followingCount="256"
               isFollowing
@@ -340,7 +332,7 @@ export function ProfileOverview() {
           </>
         }
       >
-        <div className="md:col-span-4 order-2 md:order-2">
+        <div className="sm:col-span-4 order-2 sm:order-2">
           <div className="grid grid-cols-1 gap-4">
             <p className="text-sm font-bold px-2 pb-2 dark:text-white">
               PINNED REPOS
@@ -351,31 +343,15 @@ export function ProfileOverview() {
           </div>
         </div>
 
-        <div className="md:col-span-4 order-3 md:order-3">
+        <div className="sm:col-span-4 order-3 sm:order-3 space-y-4">
           <p className="text-sm font-bold px-2 pb-2 dark:text-white">ACTIVITY</p>
           <div className="flex flex-col gap-4">
             {sampleActivity.map((month) => (
-              <div
+              <ActivityCardComponent
                 key={month.title}
-                className="border border-gray-200 dark:border-gray-700 rounded-sm py-4 px-6"
-              >
-                <p className="text-sm font-mono mb-2 text-gray-500 dark:text-gray-400">
-                  {month.title}
-                </p>
-                <div className="flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-300">
-                  {month.entries.map((entry, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <IconComponent name={entry.icon} className="w-4 h-4" />
-                      <span>{entry.label}</span>
-                      {entry.meta && (
-                        <span className="text-gray-500 dark:text-gray-400">
-                          {entry.meta}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
+                title={month.title}
+                entries={month.entries}
+              />
             ))}
           </div>
         </div>

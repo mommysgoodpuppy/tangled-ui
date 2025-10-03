@@ -25,7 +25,7 @@ export function ProfileTabs({ tabs, activeTab, className }: ProfileTabsProps) {
   return (
     <nav
       className={clsx(
-        "w-full pl-4 overflow-x-auto overflow-y-hidden",
+        "w-full pl-4 overflow-x-auto overflow-y-hidden mb-[-1px]",
         className,
       )}
     >
@@ -42,10 +42,10 @@ export function ProfileTabs({ tabs, activeTab, className }: ProfileTabsProps) {
             >
               <div
                 className={clsx(
-                  "px-4 py-1 mr-1 min-w-[80px] text-center rounded-t text-sm",
+                  "px-4 py-1 mr-1 min-w-[80px] text-center rounded-t text-sm border border-transparent",
                   "text-black dark:text-white whitespace-nowrap transition-colors",
                   isActive
-                    ? "-mb-px bg-white dark:bg-gray-800 shadow-sm"
+                    ? "-mb-px bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 border-b-white dark:border-b-gray-800"
                     : "group-hover:bg-gray-100/25 group-hover:dark:bg-gray-700/25",
                 )}
               >
