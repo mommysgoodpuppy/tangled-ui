@@ -7,6 +7,7 @@ import "../../dist/tangled.css";
 import { AppShell as AppShellComponent } from "../components/AppShell";
 import { BrandMark as BrandMarkComponent } from "../components/BrandMark";
 import { Button as ButtonComponent } from "../components/Button";
+import { FollowButton as FollowButtonComponent } from "../components/FollowButton";
 import { Footer as FooterComponent } from "../components/Footer";
 import { Icon as IconComponent, type IconName } from "../components/Icon";
 import { NotificationBell as NotificationBellComponent } from "../components/NotificationBell";
@@ -17,6 +18,10 @@ import {
 import { Pagination as PaginationComponent } from "../components/Pagination";
 import { RepoCard as RepoCardComponent } from "../components/RepoCard";
 import { Topbar as TopbarComponent } from "../components/Topbar";
+import { ProfileCard as ProfileCardComponent } from "../components/ProfileCard";
+import { Punchcard as PunchcardComponent } from "../components/Punchcard";
+import { ProfileLayout as ProfileLayoutComponent } from "../components/ProfileLayout";
+import type { ProfileTabItem } from "../components/ProfileTabs";
 
 const sampleUser = {
   displayName: "@tangled.org",
@@ -52,12 +57,113 @@ const sampleNotifications = [
   },
 ];
 
-const frameClasses = "min-h-[320px] bg-slate-100 dark:bg-gray-900 flex items-center justify-center p-8";
+const profileTabs: ProfileTabItem[] = [
+  { label: "overview", value: "overview", icon: "book-open" },
+  { label: "repos", value: "repos", icon: "book-marked", meta: 12 },
+  { label: "stars", value: "starred", icon: "star", meta: 67 },
+  { label: "followers", value: "followers", icon: "users", meta: 143 },
+  { label: "following", value: "following", icon: "users", meta: 98 },
+];
 
-function Frame({ children }: { children: ReactNode }) {
+const samplePunches = Array.from({ length: 28 }, (_, index) => ({
+  date: new Date(Date.now() - index * 24 * 60 * 60 * 1000).toISOString(),
+  count: Math.max(0, Math.round(Math.sin(index / 3) * 6 + 6)),
+})).reverse();
+
+const sampleProfileStats = [
+  { label: "repos", value: 24 },
+  { label: "issues", value: 58 },
+  { label: "pulls", value: 17 },
+];
+
+const sampleProfileLinks = [
+  { href: "https://tangled.org", label: "tangled.org" },
+  { href: "https://github.com/tangled", label: "github.com/tangled" },
+];
+
+const samplePinnedRepos = [
+  {
+    owner: "tangled.org",
+    name: "core",
+    href: "/tangled.org/core",
+    description: "Source of truth for the Tangled core services.",
+    stats: {
+      language: "Go",
+      languageColor: "#00ADD8",
+      stars: 420,
+      openIssues: 12,
+      openPulls: 3,
+    },
+  },
+  {
+    owner: "tangled.org",
+    name: "ui",
+    href: "/tangled.org/ui",
+    description: "Shared frontend components for the Tangled apps.",
+    stats: {
+      language: "TypeScript",
+      languageColor: "#3178C6",
+      stars: 128,
+      openIssues: 4,
+      openPulls: 1,
+    },
+  },
+];
+
+const sampleActivity = [
+  {
+    title: "this month",
+    entries: [
+      {
+        icon: "book-plus" as IconName,
+        label: "Created 2 repositories",
+        meta: "tangled.org/docs",
+      },
+      {
+        icon: "git-pull-request" as IconName,
+        label: "Opened 3 pull requests",
+        meta: "core, ui, api",
+      },
+    ],
+  },
+  {
+    title: "1 month ago",
+    entries: [
+      {
+        icon: "circle-dot" as IconName,
+        label: "Filed 1 issue",
+        meta: "tangled.org/core#128",
+      },
+    ],
+  },
+];
+
+type FrameVariant = "square" | "fluid";
+
+const frameBackdropClasses =
+  "flex min-h-screen w-full items-center justify-center bg-slate-100 dark:bg-gray-900 p-6";
+const frameSquareClasses =
+  "flex aspect-square w-[50vmin] min-w-[280px] max-w-[720px] flex-col items-center justify-center rounded-2xl bg-white/80 p-6 shadow-xl ring-1 ring-black/5 backdrop-blur-sm dark:bg-gray-900/70 dark:ring-white/10";
+const frameFluidClasses =
+  "flex w-[min(90vw,1100px)] flex-col gap-6 rounded-2xl bg-white/80 p-8 shadow-xl ring-1 ring-black/5 backdrop-blur-sm dark:bg-gray-900/70 dark:ring-white/10";
+function Frame({
+  children,
+  variant = "square",
+}: {
+  children: ReactNode;
+  variant?: FrameVariant;
+}) {
+  const wrapperClass = variant === "square" ? frameSquareClasses : frameFluidClasses;
+  const contentClass =
+    variant === "square"
+      ? "flex h-full w-full items-center justify-center overflow-auto"
+      : "flex h-full w-full justify-start overflow-auto";
+
   return (
-    <div className={frameClasses}>
-      <div className="w-full max-w-4xl space-y-6">{children}</div>
+    <div className={frameBackdropClasses}>
+      <div className={wrapperClass}>
+        <div className={contentClass}>{children}</div>
+      </div>
     </div>
   );
 }
@@ -169,6 +275,48 @@ export function RepoCard() {
           stats={{ language: "Go", stars: 128, openIssues: 4, openPulls: 1 }}
         />
       </div>
+    </Frame>
+  );
+}
+
+export function FollowButtonPreview() {
+  return (
+    <Frame>
+      <div className="flex flex-col gap-4">
+        <FollowButtonComponent isFollowing={false} />
+        <FollowButtonComponent isFollowing isLoading />
+      </div>
+    </Frame>
+  );
+}
+
+export function ProfileCardPreview() {
+  return (
+    <Frame variant="fluid">
+      <div className="max-w-xl">
+        <ProfileCardComponent
+          displayName="@tangled.org"
+          handle="tangled.org"
+          avatarUrl="https://avatar.tangled.sh/u/example"
+          rssUrl="/tangled.org/feed.atom"
+          description="Building a federated, fully open platform for social coding."
+          location="Helsinki, Finland"
+          blueskyUrl="https://bsky.app/profile/tangled.org"
+          links={sampleProfileLinks}
+          stats={sampleProfileStats}
+          followerCount="12.4k"
+          followingCount="256"
+          isFollowing
+        />
+      </div>
+    </Frame>
+  );
+}
+
+export function ProfileOverview() {
+  return (
+    <Frame variant="fluid">
+
     </Frame>
   );
 }

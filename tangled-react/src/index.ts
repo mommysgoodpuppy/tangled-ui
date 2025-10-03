@@ -8,3 +8,8 @@ export * from "./components/NotificationItem";
 export * from "./components/Pagination";
 export * from "./components/RepoCard";
 export * from "./components/Topbar";
+export * from "./components/FollowButton";
+export * from "./components/ProfileTabs";
+export * from "./components/ProfileCard";
+export * from "./components/Punchcard";
+export * from "./components/ProfileLayout";
