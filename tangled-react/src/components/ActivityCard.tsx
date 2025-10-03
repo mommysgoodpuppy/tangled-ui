@@ -18,7 +18,12 @@ export interface ActivityCardProps {
 
 export function ActivityCard({ title, entries, className }: ActivityCardProps) {
   return (
-    <Card className={clsx("flex flex-col gap-3", className)}>
+    <Card
+      className={clsx(
+        "flex flex-col gap-3 bg-white px-6 py-4 dark:bg-gray-800",
+        className,
+      )}
+    >
       <p className="text-sm font-mono text-gray-500 dark:text-gray-400">{title}</p>
 
       <div className="flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-300">

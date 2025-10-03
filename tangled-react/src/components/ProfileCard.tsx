@@ -50,14 +50,12 @@ export function ProfileCard({
   const ident = handle.startsWith("@") ? handle : `@${handle}`;
 
   const followerFollowing = (
-    <div className="flex items-center gap-2 my-2 overflow-hidden text-ellipsis whitespace-nowrap max-w-full text-sm">
-      <span className="flex-shrink-0">
-        <Icon name="users" className="w-4 h-4" />
-      </span>
+    <div className="my-2 flex max-w-full items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap text-sm">
+      <Icon name="users" className="h-4 w-4 flex-shrink-0" />
       <span className="text-gray-700 dark:text-gray-200">
         <a href={`/${ident}?tab=followers`}>{followerCount} followers</a>
       </span>
-      <span className="select-none text-gray-400">·</span>
+      <span className="select-none text-gray-400">•</span>
       <span className="text-gray-700 dark:text-gray-200">
         <a href={`/${ident}?tab=following`}>{followingCount} following</a>
       </span>
@@ -65,13 +63,13 @@ export function ProfileCard({
   );
 
   return (
-    <div className={clsx("grid grid-cols-3 md:grid-cols-1 gap-1 items-center", className)}>
-      <div className="col-span-1 flex justify-center items-center">
-        <div className="w-3/4 aspect-square relative rounded-full bg-slate-200 dark:bg-gray-700">
+    <div className={clsx("grid grid-cols-3 md:grid-cols-1 items-center gap-1", className)}>
+      <div className="col-span-1 flex items-center justify-center">
+        <div className="relative aspect-square w-3/4 rounded-full bg-slate-200 dark:bg-gray-700">
           <img
             src={avatarUrl}
-            alt=""
-            className="absolute inset-0 h-full w-full rounded-full bg-slate-200 dark:bg-gray-700 object-cover p-2"
+            alt={displayName}
+            className="absolute inset-0 h-full w-full rounded-full object-cover p-2"
           />
         </div>
       </div>
@@ -86,7 +84,7 @@ export function ProfileCard({
           </p>
           {rssUrl && (
             <a href={rssUrl} aria-label="RSS feed">
-              <Icon name="rss" className="w-4 h-4" />
+              <Icon name="rss" className="h-4 w-4" />
             </a>
           )}
         </div>
@@ -97,24 +95,24 @@ export function ProfileCard({
       <div className="col-span-3 md:col-span-full">
         <div className="text-sm" id="profile-bio">
           {description && (
-            <p className="text-base pb-4 md:pb-2 text-gray-800 dark:text-gray-100">
+            <p className="pb-4 text-base text-gray-800 dark:text-gray-100 md:pb-2">
               {description}
             </p>
           )}
 
           <div className="hidden md:block">{followerFollowing}</div>
 
-          <div className="flex flex-col gap-2 mb-2 overflow-hidden text-ellipsis whitespace-nowrap max-w-full">
+          <div className="mb-2 flex max-w-full flex-col gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
             {location && (
               <div className="flex items-center gap-2">
-                <Icon name="map-pin" className="w-4 h-4 flex-shrink-0" />
+                <Icon name="map-pin" className="h-4 w-4 flex-shrink-0" />
                 <span>{location}</span>
               </div>
             )}
 
             {blueskyUrl && (
               <div className="flex items-center gap-2">
-                <Icon name="link" className="w-4 h-4 flex-shrink-0" />
+                <Icon name="link" className="h-4 w-4 flex-shrink-0" />
                 <a href={blueskyUrl}>{ident}</a>
               </div>
             )}
@@ -123,7 +121,7 @@ export function ProfileCard({
               <div key={link.href} className="flex items-center gap-2">
                 <Icon
                   name={link.icon ?? "link"}
-                  className="w-4 h-4 flex-shrink-0"
+                  className="h-4 w-4 flex-shrink-0"
                 />
                 <a href={link.href}>{link.label ?? link.href}</a>
               </div>
@@ -138,10 +136,10 @@ export function ProfileCard({
             />
           ) : (
             <Button
-              className="w-full flex items-center gap-2"
               onClick={onEditProfile}
+              className="flex w-full items-center gap-2"
             >
-              <Icon name="pencil" className="w-4 h-4" />
+              <Icon name="pencil" className="h-4 w-4" />
               edit profile
             </Button>
           )}

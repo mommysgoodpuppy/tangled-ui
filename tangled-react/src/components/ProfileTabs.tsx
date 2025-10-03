@@ -25,7 +25,7 @@ export function ProfileTabs({ tabs, activeTab, className }: ProfileTabsProps) {
   return (
     <nav
       className={clsx(
-        "w-full pl-4 overflow-x-auto overflow-y-hidden mb-[-1px]",
+        "mb-[-1px] w-full overflow-x-auto overflow-y-hidden pl-4",
         className,
       )}
     >
@@ -42,18 +42,18 @@ export function ProfileTabs({ tabs, activeTab, className }: ProfileTabsProps) {
             >
               <div
                 className={clsx(
-                  "px-4 py-1 mr-1 min-w-[80px] text-center rounded-t text-sm border border-transparent",
-                  "text-black dark:text-white whitespace-nowrap transition-colors",
+                  "relative mr-1 min-w-[80px] rounded-t px-4 py-1 text-center text-sm",
+                  "whitespace-nowrap text-black transition-colors dark:text-white",
                   isActive
-                    ? "-mb-px bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 border-b-white dark:border-b-gray-800"
-                    : "group-hover:bg-gray-100/25 group-hover:dark:bg-gray-700/25",
+                    ? "-mb-px border border-gray-200 border-b-white bg-white dark:border-gray-700 dark:border-b-gray-800 dark:bg-gray-800"
+                    : "border border-transparent group-hover:bg-gray-100/25 group-hover:dark:bg-gray-700/25",
                 )}
               >
                 <span className="flex items-center justify-center gap-2">
-                  {tab.icon && <Icon name={tab.icon} className="w-4 h-4" />}
-                  <span className="capitalize">{tab.label}</span>
+                  {tab.icon && <Icon name={tab.icon} className="h-4 w-4" />}
+                  <span>{tab.label}</span>
                   {tab.meta !== undefined && tab.meta !== "" && (
-                    <span className="bg-gray-200 dark:bg-gray-700 rounded px-1 text-xs">
+                    <span className="ml-1 rounded bg-gray-200 px-1 text-sm dark:bg-gray-700">
                       {tab.meta}
                     </span>
                   )}

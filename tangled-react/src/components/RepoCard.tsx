@@ -35,33 +35,40 @@ export function RepoCard({
   const fullName = owner ? `${owner}/${name}` : name;
 
   return (
-    <Card className={clsx("flex min-h-32 flex-col gap-2", className)}>
-      <div className="font-medium dark:text-white flex items-center justify-between gap-4">
-        <div className="flex items-center min-w-0 flex-1 mr-2 gap-1.5">
-          <Icon name={isFork ? "git-fork" : "book-marked"} className="w-4 h-4 shrink-0" />
-          {href ? (
-            <a href={href} className="truncate min-w-0 text-blue-600 dark:text-blue-300">
-              {fullName}
-            </a>
-          ) : (
-            <span className="truncate min-w-0">{fullName}</span>
-          )}
+    <Card className={clsx(className)}>
+      <div className="flex min-h-32 flex-col gap-1 rounded-sm bg-white py-4 px-6 drop-shadow-sm dark:bg-gray-800">
+        <div className="flex items-center justify-between font-medium dark:text-white">
+          <div className="mr-2 flex min-w-0 flex-1 items-center">
+            <Icon
+              name={isFork ? "git-fork" : "book-marked"}
+              className="mr-1.5 h-4 w-4 shrink-0"
+            />
+            {href ? (
+              <a href={href} className="truncate min-w-0">
+                {fullName}
+              </a>
+            ) : (
+              <span className="truncate min-w-0">{fullName}</span>
+            )}
+          </div>
+          {starSlot && <div className="shrink-0">{starSlot}</div>}
         </div>
-        {starSlot && <div className="shrink-0">{starSlot}</div>}
+
+        {description && (
+          <div className="text-sm text-gray-600 line-clamp-2 dark:text-gray-300">
+            {description}
+          </div>
+        )}
+
+        {stats && <RepoStatsRow stats={stats} />}
       </div>
-
-      {description && (
-        <div className="text-gray-600 dark:text-gray-300 text-sm line-clamp-2">{description}</div>
-      )}
-
-      {stats && <RepoStatsRow stats={stats} />}
     </Card>
   );
 }
 
 function RepoStatsRow({ stats }: { stats: RepoStats }) {
   return (
-    <div className="text-gray-400 text-sm font-mono inline-flex gap-4 mt-auto">
+    <div className="mt-auto inline-flex gap-4 text-sm font-mono text-gray-400">
       {stats.language && (
         <div className="flex gap-2 items-center text-sm">
           <span
@@ -73,7 +80,7 @@ function RepoStatsRow({ stats }: { stats: RepoStats }) {
       )}
       {typeof stats.stars === "number" && (
         <div className="flex gap-1 items-center text-sm">
-          <Icon name="star" className="w-3 h-3" />
+          <Icon name="star" className="h-3 w-3 fill-current" />
           <span>{stats.stars}</span>
         </div>
       )}

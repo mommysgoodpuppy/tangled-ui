@@ -24,8 +24,8 @@ export function ProfileLayout({
   const sidebarClasses = clsx(
     "order-1",
     showSidebarOnMobile
-      ? "col-span-1 sm:col-span-3"
-      : "hidden sm:block sm:col-span-3",
+      ? "col-span-1 md:col-span-3"
+      : "hidden md:block md:col-span-3",
   );
 
   return (
@@ -33,7 +33,7 @@ export function ProfileLayout({
       <ProfileTabs tabs={tabs} activeTab={activeTab} />
 
       <section className="bg-white dark:bg-gray-800 px-2 py-6 md:p-6 rounded w-full dark:text-white drop-shadow-sm">
-        <div className="grid grid-cols-1 sm:grid-cols-11 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-11">
           <div className={sidebarClasses}>
             <div className="flex flex-col gap-4">{sidebar}</div>
           </div>
