@@ -9,8 +9,8 @@ import { ActivityCard as ActivityCardComponent } from "../components/ActivityCar
 import { AppShell as AppShellComponent } from "../components/AppShell";
 import { BrandMark as BrandMarkComponent } from "../components/BrandMark";
 import { Button as ButtonComponent } from "../components/Button";
+import { CalloutCard as CalloutCardComponent } from "../components/CalloutCard";
 import { FollowButton as FollowButtonComponent } from "../components/FollowButton";
-import { GoodFirstIssuesCallout as GoodFirstIssuesCalloutComponent } from "../components/GoodFirstIssuesCallout";
 import { Footer as FooterComponent } from "../components/Footer";
 import { Icon as IconComponent, type IconName } from "../components/Icon";
 import { NotificationBell as NotificationBellComponent } from "../components/NotificationBell";
@@ -153,20 +153,23 @@ pnpm dev
 </ul>
 `;
 
-const sampleGfiLabelTokens = ["good-first-issue", "tangled", "community"];
-
 // Flip to `true` to preview Triplex examples with the dark theme applied.
 const PREVIEW_FORCE_DARK_MODE = true;
 
-type FrameVariant = "square" | "fluid";
+type FrameVariant = "square" | "fluid" | "fullscreen";
 
-const frameBackdropBaseClasses =
-  "flex min-h-screen w-full items-center justify-center p-6 transition-colors";
+const frameBackdropBaseClasses = "flex min-h-screen w-full transition-colors";
+const frameBackdropVariantClasses: Record<FrameVariant, string> = {
+  square: "items-center justify-center p-6",
+  fluid: "items-center justify-center p-6",
+  fullscreen: "items-start justify-center p-0",
+};
 const frameBackdropLightClasses = "bg-slate-100 dark:bg-gray-900";
 const frameBackdropDarkClasses = "bg-gray-900";
 const frameSquareClasses =
   "flex aspect-square w-[50vmin] min-w-[280px] max-w-[720px] flex-col items-center justify-center rounded-2xl p-6";
 const frameFluidClasses = "mx-auto w-full max-w-[1100px] rounded-2xl p-8";
+const frameFullscreenClasses = "flex w-full min-h-screen";
 function Frame({
   children,
   variant = "square",
@@ -174,11 +177,18 @@ function Frame({
   children: ReactNode;
   variant?: FrameVariant;
 }) {
-  const wrapperClass = variant === "square" ? frameSquareClasses : frameFluidClasses;
+  const wrapperClass =
+    variant === "square"
+      ? frameSquareClasses
+      : variant === "fluid"
+        ? frameFluidClasses
+        : frameFullscreenClasses;
   const contentClass =
     variant === "square"
       ? "flex h-full w-full items-center justify-center overflow-auto"
-      : "w-full overflow-auto";
+      : variant === "fluid"
+        ? "w-full overflow-auto"
+        : "w-full";
 
   const backdropThemeClasses = PREVIEW_FORCE_DARK_MODE
     ? frameBackdropDarkClasses
@@ -188,6 +198,7 @@ function Frame({
     <div
       className={clsx(
         frameBackdropBaseClasses,
+        frameBackdropVariantClasses[variant],
         backdropThemeClasses,
         PREVIEW_FORCE_DARK_MODE && "dark",
       )}
@@ -441,7 +452,7 @@ export function Footer() {
 
 export function AppShell() {
   return (
-    <Frame variant="fluid">
+    <Frame variant="fullscreen">
       <AppShellComponent
         topbar={
           <TopbarComponent
@@ -453,14 +464,17 @@ export function AppShell() {
         afterContent={<NotificationListComponent items={sampleNotifications} />}
       >
         <div className="flex flex-col gap-4">
-          <GoodFirstIssuesCalloutComponent
+          <CalloutCardComponent
             href="#good-first-issues"
             month="Oct 2025"
-            headline="Make your first open source contribution this October."
-            description="good-first-issue helps new contributors find approachable ways to get started."
+            description={
+              <>
+                Make your first contribution to an open-source project this October.
+                <br />
+                <em className="font-medium">good-first-issue</em> helps new contributors find approachable issues to work on.
+              </>
+            }
             ctaLabel="Browse issues"
-            labelTokens={sampleGfiLabelTokens}
-            className="px-6"
           />
           <header className="px-6 py-4">
             <div className="flex items-center justify-between">
